@@ -24,7 +24,7 @@ if "students" not in st.session_state:
 
 students = st.session_state.students
 
-tab1, tab2, tab3, tab4 = st.tabs(["학생 입력", "학생별 성적", "과목별 통계", "석차 & 분포"])
+tab1, tab2, tab3, tab4 = st.tabs(["학생 입력", "학생별 성적표", "과목별 통계", "석차, 학점 분포"])
 
 # --- Tab 1 : 학생 추가 ---
 with tab1:
