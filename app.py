@@ -24,6 +24,15 @@ if "students" not in st.session_state:
 
 students = st.session_state.students
 
+# --- 상단 요약 지표 ---
+col1, col2, col3 = st.columns(3)
+col1.metric("응시 인원", f"{len(students)}명")
+
+avgs = [average_score(stu) for stu in students]
+overall = sum(avgs) / len(avgs)
+col2.metric("전체 평균", round(overall, 2))
+col3.metric("합격률", f"{pass_rate(students):.1f}%")
+
 tab1, tab2, tab3, tab4 = st.tabs(["학생 입력", "학생별 성적표", "과목별 통계", "석차, 학점 분포"])
 
 # --- Tab 1 : 학생 추가 ---
@@ -36,15 +45,6 @@ with tab1:
     if st.button("추가"):
         students.append({"이름": name, "국어": kor, "영어": eng, "수학": mat})
         st.success(f"{name} 학생을 추가했습니다.")
-
-# --- 상단 요약 지표 ---
-col1, col2, col3 = st.columns(3)
-col1.metric("응시 인원", f"{len(students)}명")
-
-avgs = [average_score(stu) for stu in students]
-overall = sum(avgs) / len(avgs)
-col2.metric("전체 평균", round(overall, 2))
-col3.metric("합격률", f"{pass_rate(students):.1f}%")
 
 # --- Tab 2 : 학생별 성적표 ---
 with tab2:
